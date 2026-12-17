@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Your personal calisthenics and strength training tracker">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>RepTrack — Personal Training</title>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow"><span data-i18n="coach">YOUR PERSONAL COACH</span></div><h1>RepTrack<span>.</span></h1></div>
+    <div class="header-actions"><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ar">العربية</option></select><div class="avatar">RT</div></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow"><span data-i18n="purpose">TRAIN WITH PURPOSE</span></p><h2><span data-i18n="heroTitle">Build strength.<br><span>Track every rep.</span></span></h2>
+      <p class="muted"><span data-i18n="heroDesc">Calisthenics, muscle building and measurable progress.</span></p></div>
+      <div class="hero-mark">↗</div>
+    </section>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="today"><span data-i18n="todayTab">Today</span></button>
+      <button class="tab" data-tab="program"><span data-i18n="programTab">Program</span></button>
+      <button class="tab" data-tab="progress"><span data-i18n="progressTab">Progress</span></button>
+      <button class="tab" data-tab="levels"><span data-i18n="levelsTab">Levels</span></button>
+    </nav>
+
+    <section id="today" class="panel active">
+      <div class="section-head"><div><p class="eyebrow"><span data-i18n="dailySession">DAILY SESSION</span></p><h2 id="todayTitle"><span data-i18n="todaysWorkout">Today's workout</span></h2></div><span class="pill" id="todayTag">Plan</span></div>
+      <div class="card" id="todayCard"></div>
+      <div class="section-head"><div><p class="eyebrow"><span data-i18n="quickLog">QUICK LOG</span></p><h2><span data-i18n="recordSet">Record a set</span></h2></div></div>
+      <form id="logForm" class="card form-grid">
+        <label><span data-i18n="exerciseLabel">Exercise</span><select id="exerciseSelect" required></select></label>
+        <label><span data-i18n="setsLabel">Sets completed</span><input id="sets" type="number" min="1" max="20" value="3" required></label>
+        <label><span data-i18n="repsLabel">Reps per set</span><input id="reps" type="number" min="1" max="100" value="10" required></label>
+        <label><span data-i18n="weightLabel">Added weight (kg)</span><input id="weight" type="number" min="0" max="300" step="0.5" value="0"></label>
+        <button class="primary full" type="submit"><span data-i18n="saveRecord">Save workout record</span></button>
+      </form>
+      <p class="hint" id="saveHint" role="status"><span data-i18n="localSave">Records are saved on this device.</span></p>
+      <div class="section-head"><h2><span data-i18n="recentActivity">Recent activity</span></h2><button class="text-btn" id="clearLogs"><span data-i18n="clearHistory">Clear history</span></button></div>
+      <div id="recentLogs" class="stack"></div>
+    </section>
+
+    <section id="program" class="panel">
+      <div class="section-head"><div><p class="eyebrow"><span data-i18n="yourWeek">YOUR WEEK</span></p><h2><span data-i18n="trainingProgram">Training program</span></h2></div><span class="pill"><span data-i18n="cycle">6-day cycle</span></span></div>
+      <div id="weekPlan" class="stack"></div>
+      <div class="card note"><strong><span data-i18n="progressionRule">Progression rule</span></strong><p><span data-i18n="progressionText">When you complete all prescribed sets at the top of the rep range with clean technique, increase difficulty slightly next time. Keep 1–2 reps in reserve on most sets.</span></p></div>
+    </section>
+
+    <section id="progress" class="panel">
+      <div class="section-head"><div><p class="eyebrow"><span data-i18n="consistency">CONSISTENCY WINS</span></p><h2><span data-i18n="yourProgress">Your progress</span></h2></div></div>
+      <div class="stats">
+        <div class="stat"><span class="muted"><span data-i18n="sessionsLogged">Sessions logged</span></span><strong id="sessionCount">0</strong></div>
+        <div class="stat"><span class="muted"><span data-i18n="totalSets">Total sets</span></span><strong id="setCount">0</strong></div>
+        <div class="stat"><span class="muted"><span data-i18n="bestReps">Best logged reps</span></span><strong id="bestReps">—</strong></div>
+      </div>
+      <div class="card"><div class="section-head"><h3><span data-i18n="trainingVolume">Training volume</span></h3><span class="muted small"><span data-i18n="setsPerDay">sets per day · last 7 days</span></span></div><div id="chart" class="chart"></div></div>
+      <div class="section-head"><h2><span data-i18n="bodyMeasurements">Body measurements</span></h2></div>
+      <form id="bodyForm" class="card form-grid">
+        <label><span data-i18n="bodyWeight">Body weight (kg)</span><input id="bodyWeight" type="number" min="20" max="300" step="0.1" placeholder="e.g. 62"></label>
+        <label><span data-i18n="measurementDate">Measurement date</span><input id="bodyDate" type="date" required></label>
+        <button class="primary full" type="submit"><span data-i18n="saveMeasurement">Save measurement</span></button>
+      </form>
+      <div id="measurements" class="stack"></div>
+    </section>
+
+    <section id="levels" class="panel">
+      <div class="section-head"><div><p class="eyebrow" data-i18n="benchmarkEyebrow">STRENGTH CHECK</p><h2 data-i18n="levelsTitle">Your strength levels</h2></div></div>
+      <div class="card note"><strong data-i18n="benchmarkNoteTitle">How to test</strong><p data-i18n="benchmarkNote">Record one clean-form maximum set for each movement, stopping when technique breaks. These are rough personal tracking bands, not medical or competition standards. Rest well between tests.</p></div>
+      <form id="benchmarkForm" class="card form-grid">
+        <label><span data-i18n="movement">Movement</span><select id="benchmarkExercise"><option value="Push-ups">Push-ups</option><option value="Pull-ups">Pull-ups</option><option value="Dips">Dips</option></select></label>
+        <label><span data-i18n="maxReps">Clean reps</span><input id="benchmarkReps" type="number" min="0" max="200" value="10" required></label>
+        <button class="primary full" type="submit" data-i18n="saveTest">Save strength test</button>
+      </form>
+      <div class="section-head"><h2 data-i18n="yourLevels">Your levels</h2></div>
+      <div id="levelResults" class="stack"></div>
+      <div class="section-head"><h2 data-i18n="nextSteps">Next steps</h2></div>
+      <div id="levelAdvice" class="card note"></div>
+    </section>
+  </main>
+  <footer><span data-i18n="footerText">RepTrack · Your training data stays on this device.</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
